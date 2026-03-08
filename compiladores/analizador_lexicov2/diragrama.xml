@@ -1,0 +1,217 @@
+<mxfile host="app.diagrams.net" modified="2025-03-06T23:00:00.000Z" agent="Grok" version="24.7.0" etag="abc123" type="device">
+  <diagram id="page1" name="Analizador Léxico">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Inicio -->
+        <mxCell id="2" value="Inicio" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Leer entrada -->
+        <mxCell id="3" value="Leer cadena de entrada" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="140" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Inicializar -->
+        <mxCell id="4" value="i = 0&lt;br&gt;tabla_tokens = []" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="240" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Ciclo principal: i &lt; len(cadena)? -->
+        <mxCell id="5" value="i &lt; longitud(cadena)?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- No → Mostrar y Fin -->
+        <mxCell id="6" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="Mostrar tabla de tokens" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="580" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Fin" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="680" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → Tomar carácter -->
+        <mxCell id="9" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="car = cadena[i]" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="360" width="160" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ¿Es espacio? -->
+        <mxCell id="11" value="¿Es espacio?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="440" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → avanzar i -->
+        <mxCell id="12" value="Sí → i++" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;" edge="1" parent="1" source="11" target="13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" value="Volver al ciclo" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFE599;strokeColor=#F1C232;" vertex="1" parent="1">
+          <mxGeometry x="700" y="520" width="100" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- No → ¿Es letra? -->
+        <mxCell id="14" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="11" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="¿Es letra?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="440" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → formar identificador / reservada -->
+        <mxCell id="16" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;" edge="1" parent="1" source="15" target="17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="Formar lexema&lt;br&gt;(letra|dígito|_)+" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="550" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="¿Es palabra reservada?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="640" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="Sí → Reservada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="18" target="20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="Guardar&lt;br&gt;PALABRA_RESERVADA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="880" y="750" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="No → Identificador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="18" target="22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="Guardar&lt;br&gt;IDENTIFICADOR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="750" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Conexiones de volver al ciclo (identif/reserv) -->
+        <mxCell id="23" value="Volver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="20" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="22" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- No letra → ¿Es dígito? -->
+        <mxCell id="25" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="15" target="26">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="¿Es dígito?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="300" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → formar número -->
+        <mxCell id="27" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="26" target="28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="Formar número&lt;br&gt;y guardar NUMERO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8E0E0;strokeColor=#E06666;" vertex="1" parent="1">
+          <mxGeometry x="880" y="200" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Volver ciclo número -->
+        <mxCell id="29" value="Volver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="28" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- No dígito → ¿operador doble? -->
+        <mxCell id="30" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="26" target="31">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="¿Forma operador doble? (==, &lt;=, etc.)" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="100" width="180" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → operador doble -->
+        <mxCell id="32" value="Sí → Guardar OP&lt;br&gt;i += 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDE5B6;strokeColor=#6B8E23;" vertex="1" parent="1">
+          <mxGeometry x="880" y="0" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Volver ciclo op doble -->
+        <mxCell id="33" value="Volver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="32" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- No → operador simple? -->
+        <mxCell id="34" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="31" target="35">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="¿Es operador simple? (+ - * / = &lt; &gt; etc.)" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="100" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → operador simple -->
+        <mxCell id="36" value="Sí → Guardar OP&lt;br&gt;i += 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDE5B6;strokeColor=#6B8E23;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="0" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Volver -->
+        <mxCell id="37" value="Volver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="36" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- No → ¿símbolo especial? -->
+        <mxCell id="38" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="35" target="39">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="¿Es símbolo especial? ( ; , ( ) { } [ ] etc.)" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="200" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Sí → símbolo -->
+        <mxCell id="40" value="Sí → Guardar SÍMBOLO&lt;br&gt;i += 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="300" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Volver -->
+        <mxCell id="41" value="Volver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="40" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- No → error léxico -->
+        <mxCell id="42" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;" edge="1" parent="1" source="39" target="43">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="Guardar ERROR&lt;br&gt;léxico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#CC0000;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="400" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Avanzar i y volver -->
+        <mxCell id="44" value="i++" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="43" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Flechas principales del flujo inicial -->
+        <mxCell id="45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Flecha de volver al ciclo desde espacio -->
+        <mxCell id="49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="13" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="545"/>
+              <mxPoint x="440" y="545"/>
+              <mxPoint x="440" y="380"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,52 @@
+Inicio
+
+1. Definir lista de palabras reservadas:
+   reservadas = ["if", "else", "while", "int", "float"]
+
+2. Leer la cadena de entrada
+
+3. Inicializar:
+   i = 0
+   tabla_tokens = vacía
+
+4. Mientras i sea menor que la longitud de la cadena hacer:
+
+   4.1 Si el carácter actual es un espacio:
+       avanzar i en 1
+
+   4.2 Si el carácter actual es una letra:
+       iniciar lexema vacío
+       mientras el carácter actual sea letra, dígito o guion bajo:
+           agregar carácter al lexema
+           avanzar i
+       si lexema está en reservadas:
+           agregar a tabla_tokens (lexema, "Palabra reservada")
+       si no:
+           agregar a tabla_tokens (lexema, "Identificador")
+
+   4.3 Si el carácter actual es un dígito:
+       iniciar lexema vacío
+       mientras el carácter actual sea dígito o punto decimal:
+           agregar carácter al lexema
+           avanzar i
+       agregar a tabla_tokens (lexema, "Número")
+
+   4.4 Si el carácter actual forma un operador doble como ==:
+       agregar a tabla_tokens (operador, "Operador")
+       avanzar i en 2
+
+   4.5 Si el carácter actual es un operador simple (+, -, *, /, =, <, >):
+       agregar a tabla_tokens (carácter, "Operador")
+       avanzar i en 1
+
+   4.6 Si el carácter actual es un símbolo especial (( ) { } ; ,):
+       agregar a tabla_tokens (carácter, "Símbolo especial")
+       avanzar i en 1
+
+   4.7 En otro caso:
+       agregar a tabla_tokens (carácter, "Error léxico")
+       avanzar i en 1
+
+5. Mostrar la tabla de tokens
+
+Fin
